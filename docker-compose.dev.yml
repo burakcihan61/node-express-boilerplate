@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: api_dev_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-password}
+      POSTGRES_DB: ${DB_NAME:-express_api}
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:alpine
+    container_name: api_dev_redis
+    restart: always
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_dev_data:/data
+
+  api:
+    build:
+      context: .
+      target: builder # Or just default development stage if not multi-stage optimized for dev build
+    container_name: api_dev_server
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgres://${DB_USER:-postgres}:${DB_PASSWORD:-password}@db:5432/${DB_NAME:-express_api}
+      PORT: 3000
+      REDIS_HOST: redis
+      JWT_SECRET: ${JWT_SECRET:-developmentsecret}
+    command: npm run dev
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - .:/app
+      - /app/node_modules
+      # Exclude dist from volume to avoid conflicts if needed, but usually ignored in .dockerignore or handled by container
+      - /app/dist
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: api_dev_pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: root
+    ports:
+      - '5050:80'
+    depends_on:
+      - db
+
+volumes:
+  postgres_dev_data:
+  redis_dev_data:

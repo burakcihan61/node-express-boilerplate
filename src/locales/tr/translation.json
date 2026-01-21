@@ -1,0 +1,22 @@
+{
+  "common": {
+    "welcome": "API'ye Hoşgeldiniz",
+    "unauthorized": "Yetkisiz erişim",
+    "forbidden": "Yasaklı işlem",
+    "not_found": "Kaynak bulunamadı",
+    "internal_server_error": "Sunucu hatası",
+    "validation_error": "Doğrulama hatası"
+  },
+  "auth": {
+    "login_success": "Giriş başarılı",
+    "register_success": "Kayıt başarılı. Lütfen hesabınızı doğrulamak için e-postanızı kontrol edin.",
+    "invalid_credentials": "Geçersiz e-posta veya şifre",
+    "email_in_use": "E-posta zaten kullanımda",
+    "email_verified": "E-posta başarıyla doğrulandı",
+    "already_verified": "E-posta zaten doğrulanmış",
+    "invalid_token": "Geçersiz doğrulama tokeni",
+    "invalid_or_expired_token": "Geçersiz veya süresi dolmuş token",
+    "email_not_verified": "Lütfen önce e-posta adresinizi doğrulayın",
+    "user_not_found": "Kullanıcı bulunamadı"
+  }
+}

@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  db_test:
+    image: postgres:15-alpine
+    container_name: api_test_db
+    environment:
+      POSTGRES_USER: test_user
+      POSTGRES_PASSWORD: test_password
+      POSTGRES_DB: test_db
+    tmpfs:
+      - /var/lib/postgresql/data # Use RAM for faster tests
+    ports:
+      - '5433:5432' # Different port to avoid conflict with dev db
+
+  redis_test:
+    image: redis:alpine
+    container_name: api_test_redis
+    ports:
+      - '6380:6379'
+
+  api_test:
+    build: .
+    container_name: api_test_runner
+    environment:
+      NODE_ENV: test
+      DATABASE_URL: postgres://test_user:test_password@db_test:5432/test_db
+      REDIS_HOST: redis_test
+      JWT_SECRET: testsecret
+    command: npm test
+    depends_on:
+      - db_test
+      - redis_test
+    volumes:
+      - .:/app
+      - /app/node_modules

@@ -1,0 +1,22 @@
+{
+  "common": {
+    "welcome": "Welcome to the API",
+    "unauthorized": "Unauthorized access",
+    "forbidden": "Forbidden",
+    "not_found": "Resource not found",
+    "internal_server_error": "Internal server error",
+    "validation_error": "Validation error"
+  },
+  "auth": {
+    "login_success": "Login successful",
+    "register_success": "Registration successful. Please check your email to verify your account.",
+    "invalid_credentials": "Invalid email or password",
+    "email_in_use": "Email already in use",
+    "email_verified": "Email verified successfully",
+    "already_verified": "Email is already verified",
+    "invalid_token": "Invalid verification token",
+    "invalid_or_expired_token": "Invalid or expired token",
+    "email_not_verified": "Please verify your email address first",
+    "user_not_found": "User not found"
+  }
+}
